@@ -3,11 +3,13 @@ package cz.cvut.fel.omo.smarthome.event.models;
 import cz.cvut.fel.omo.smarthome.event.enums.EventPriority;
 import cz.cvut.fel.omo.smarthome.event.enums.EventType;
 import cz.cvut.fel.omo.smarthome.house.Room;
-import cz.cvut.fel.omo.smarthome.inhabitant.Person;
+import cz.cvut.fel.omo.smarthome.inhabitant.models.Person;
 import cz.cvut.fel.omo.smarthome.event.interfaces.EventSource;
+import cz.cvut.fel.omo.smarthome.simulation.ActivityLog;
 import org.junit.jupiter.api.Test;
 
 import java.util.PriorityQueue;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -39,8 +41,11 @@ class EventTest {
     @Test
     void markHandledRecordsPerson() {
         Event e = event(EventPriority.NORMAL, 0);
-        // TODO: use Adult once it exists
-        Person person = new Person() { };
+        Person person = new Person("Anna", null, new EventManager(), Set.of(), new ActivityLog()) {
+            @Override
+            public void tick() {
+            }
+        };
         e.markHandled(person);
         assertTrue(e.isHandled());
         assertSame(person, e.getHandledBy());

@@ -4,7 +4,7 @@ import cz.cvut.fel.omo.smarthome.device.Device;
 import cz.cvut.fel.omo.smarthome.event.enums.EventPriority;
 import cz.cvut.fel.omo.smarthome.event.enums.EventType;
 import cz.cvut.fel.omo.smarthome.house.Room;
-import cz.cvut.fel.omo.smarthome.inhabitant.Person;
+import cz.cvut.fel.omo.smarthome.inhabitant.models.Person;
 import cz.cvut.fel.omo.smarthome.event.interfaces.EventSource;
 
 import java.util.Objects;
