@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.simulation;
 import cz.cvut.fel.omo.smarthome.inhabitant.models.Person;
 import cz.cvut.fel.omo.smarthome.usable.interfaces.Usable;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -35,5 +36,16 @@ public class ActivityLog {
      */
     public int getUsageCount(Person p, Usable u) {
         return usages.getOrDefault(p, Map.of()).getOrDefault(u, 0);
+    }
+
+    /**
+     * Returns a snapshot of all recorded uses.
+     *
+     * @return for every person how many times they used each usable, unmodifiable
+     */
+    public Map<Person, Map<Usable, Integer>> getUsages() {
+        Map<Person, Map<Usable, Integer>> snapshot = new HashMap<>();
+        usages.forEach((person, counts) -> snapshot.put(person, Map.copyOf(counts)));
+        return Collections.unmodifiableMap(snapshot);
     }
 }
